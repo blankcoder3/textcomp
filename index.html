@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Comparison Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: #fafafa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+
+        .header {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .font-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .font-control label {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .font-size-input {
+            width: 70px;
+            padding: 0.3rem 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .font-buttons {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .font-btn {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Crimson Pro', serif;
+            font-size: 0.85rem;
+            transition: background-color 0.2s;
+        }
+
+        .font-btn:hover {
+            background: #e8e8e8;
+        }
+
+        .comparison-container {
+            display: flex;
+            height: calc(100vh - 80px);
+            min-height: 500px;
+        }
+
+        .text-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #e0e0e0;
+            background: white;
+        }
+
+        .text-panel:last-child {
+            border-right: none;
+        }
+
+        .panel-header {
+            background: #f8f9fa;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .panel-header input {
+            background: transparent;
+            border: none;
+            font-family: 'Crimson Pro', serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #666;
+            width: 100%;
+        }
+
+        .panel-header input:focus {
+            outline: none;
+            color: #333;
+        }
+
+        .text-area {
+            flex: 1;
+            padding: 1.5rem;
+            border: none;
+            resize: none;
+            font-family: 'Crimson Pro', serif;
+            font-size: 16px;
+            line-height: 1.6;
+            background: white;
+            color: #333;
+            outline: none;
+        }
+
+        .text-area::placeholder {
+            color: #999;
+            font-style: italic;
+        }
+
+        .text-area:focus {
+            background: #fdfdfd;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .comparison-container {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .text-panel {
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+                min-height: 300px;
+            }
+            
+            .text-panel:last-child {
+                border-bottom: none;
+            }
+            
+            .controls {
+                justify-content: center;
+            }
+            
+            .header {
+                padding: 0.75rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .text-area {
+                padding: 1rem;
+            }
+            
+            .font-control {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.3rem;
+            }
+            
+            .controls {
+                gap: 0.5rem;
+            }
+        }
+
+        /* Scrollbar styling */
+        .text-area::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .text-area::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .text-area::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+
+        .text-area::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="controls">
+            <div class="font-control">
+                <label for="fontSize">Font Size:</label>
+                <input type="number" id="fontSize" class="font-size-input" value="16" min="10" max="24" step="1">
+                <div class="font-buttons">
+                    <button class="font-btn" onclick="changeFontSize(-1)">-</button>
+                    <button class="font-btn" onclick="changeFontSize(1)">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="comparison-container">
+        <div class="text-panel">
+            <div class="panel-header">
+                <input type="text" placeholder="Text 1 Title" id="title1">
+            </div>
+            <textarea class="text-area" placeholder="Paste your first text here..." id="text1"></textarea>
+        </div>
+        
+        <div class="text-panel">
+            <div class="panel-header">
+                <input type="text" placeholder="Text 2 Title" id="title2">
+            </div>
+            <textarea class="text-area" placeholder="Paste your second text here..." id="text2"></textarea>
+        </div>
+        
+        <div class="text-panel">
+            <div class="panel-header">
+                <input type="text" placeholder="Text 3 Title" id="title3">
+            </div>
+            <textarea class="text-area" placeholder="Paste your third text here..." id="text3"></textarea>
+        </div>
+    </div>
+
+    <script>
+        const fontSizeInput = document.getElementById('fontSize');
+        const textAreas = document.querySelectorAll('.text-area');
+
+        function updateFontSize() {
+            const fontSize = fontSizeInput.value + 'px';
+            textAreas.forEach(textarea => {
+                textarea.style.fontSize = fontSize;
+            });
+        }
+
+        function changeFontSize(delta) {
+            const currentSize = parseInt(fontSizeInput.value);
+            const newSize = Math.max(10, Math.min(24, currentSize + delta));
+            fontSizeInput.value = newSize;
+            updateFontSize();
+        }
+
+        // Event listeners
+        fontSizeInput.addEventListener('input', updateFontSize);
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                if (e.key === '=' || e.key === '+') {
+                    e.preventDefault();
+                    changeFontSize(1);
+                } else if (e.key === '-') {
+                    e.preventDefault();
+                    changeFontSize(-1);
+                }
+            }
+        });
+
+        // Initialize
+        updateFontSize();
+        
+        // Focus first text area on load
+        document.getElementById('text1').focus();
+    </script>
+</body>
+</html>
